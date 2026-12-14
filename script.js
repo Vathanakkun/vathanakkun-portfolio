@@ -11,16 +11,24 @@
   /* 1. Dark / Light Theme Toggle */
   const THEME_KEY = 'vathanakkun-theme';
   const themeBtn = document.getElementById('theme-toggle');
+  const metaThemeColor = document.getElementById('meta-theme-color');
   const savedTheme = localStorage.getItem(THEME_KEY);
 
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'light' ? '#f6f5f1' : '#111110');
+    }
+  }
+
   if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
+    applyTheme(savedTheme);
   }
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
+      applyTheme(next);
       localStorage.setItem(THEME_KEY, next);
     });
   }
@@ -29,17 +37,35 @@
   const menuBtn = document.getElementById('menu-toggle');
   const siteNav = document.getElementById('site-nav');
 
+  function closeMobileNav() {
+    if (!menuBtn || !siteNav) return;
+    siteNav.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open navigation menu');
+  }
+
   if (menuBtn && siteNav) {
-    menuBtn.addEventListener('click', () => {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = siteNav.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
 
     siteNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        siteNav.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (siteNav.classList.contains('is-open') && !siteNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        closeMobileNav();
+      }
     });
   }
 
