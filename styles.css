@@ -234,10 +234,6 @@ html[data-theme="light"] .icon-sun {
   display: none;
 }
 
-.nav-mobile-cta {
-  display: none;
-}
-
 .menu-toggle {
   display: none;
   width: 42px;
@@ -1574,16 +1570,12 @@ html[data-theme="light"] .icon-sun {
     border-bottom: 1px solid var(--border);
   }
 
-  .nav-link.is-active::after {
-    display: none;
+  .nav-link:last-child {
+    border-bottom: none;
   }
 
-  .nav-mobile-cta {
-    display: inline-flex;
-    width: 100%;
-    min-height: 48px;
-    margin-top: 16px;
-    font-size: 0.94rem;
+  .nav-link.is-active::after {
+    display: none;
   }
 
   .header-cta {
