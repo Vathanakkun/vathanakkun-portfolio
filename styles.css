@@ -725,22 +725,37 @@ html[data-theme="light"] .icon-sun {
   color: var(--text-secondary);
 }
 
-/* Vertical 9:16 Pair */
+/* Vertical 9:16 Gallery (3-Column Cinema Row) */
 .films-vertical-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
 }
 
 .film-vertical-card {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 26px;
-  align-items: center;
-  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+}
+
+.film-vertical-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.film-vertical-info .film-meta-tags {
+  font-size: 0.68rem;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.film-vertical-info .film-tags {
+  margin-top: auto;
 }
 
 /* ==========================================================================
@@ -1451,6 +1466,12 @@ html[data-theme="light"] .icon-sun {
 
   .films-vertical-grid {
     grid-template-columns: 1fr;
+  }
+
+  .film-vertical-media {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
   }
 
   .about-portrait-card {
